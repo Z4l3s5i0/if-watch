@@ -37,17 +37,15 @@ pub use apple::smol;
 )))]
 pub use fallback::smol;
 
-#[cfg(feature = "tokio")]
 #[cfg(not(any(
     target_os = "ios",
     target_os = "linux",
     target_os = "macos",
     target_os = "windows",
 )))]
-pub use fallback::tokio;
+pub use fallback::tokio2;
 
 #[cfg(target_os = "windows")]
-#[cfg(feature = "tokio")]
 pub use win::tokio;
 
 #[cfg(target_os = "windows")]
@@ -55,7 +53,6 @@ pub use win::tokio;
 pub use win::smol;
 
 #[cfg(target_os = "linux")]
-#[cfg(feature = "tokio")]
 pub use linux::tokio;
 
 #[cfg(target_os = "linux")]

@@ -12,7 +12,6 @@ repository = "https://github.com/libp2p/if-watch"
 crate-type = ["cdylib", "lib"]
 
 [features]
-tokio = ["dep:tokio", "rtnetlink/tokio_socket"]
 smol = ["dep:smol", "rtnetlink/smol_socket"]
 
 [dependencies]
@@ -20,6 +19,8 @@ fnv = "1.0.7"
 futures = "0.3.19"
 ipnet = "2.3.1"
 log = "0.4.14"
+tokio = { git = "https://github.com/wasix-org/tokio.git", branch = "wasix-1.47.0", features = [ "rt", "macros", "time"], optional = false }
+
 
 [target.'cfg(target_os = "linux")'.dependencies]
 netlink-sys = { version = "0.8.8", default-features = false }
@@ -32,7 +33,6 @@ rtnetlink = { version = "0.20.0", default-features = false }
 core-foundation = "0.9.4"
 if-addrs = "0.15.0"
 system-configuration = "0.7.0"
-tokio = { version = "1.21.2", features = ["rt"], optional = true }
 smol = { version = "2", optional = true }
 
 [target.'cfg(target_os = "windows")'.dependencies]
@@ -40,14 +40,17 @@ if-addrs = "0.15.0"
 windows = { version = "0.62.0", features = ["Win32_NetworkManagement_IpHelper", "Win32_Foundation", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock"] }
 
 [target.'cfg(not(any(target_os = "ios", target_os = "linux", target_os = "macos", target_os = "windows")))'.dependencies]
-async-io = "2.0.0"
-if-addrs = "0.15.0"
+#async-io = "2.0.0"
+#if-addrs = "0.15.0"
+wasix = "0.13.1"
 
 [dev-dependencies]
 env_logger = "0.10.0"
 smol = "2"
-tokio = { version = "1.21.2", features = ["rt", "macros"] }
 
 [[example]]
 name = "if_watch"
 required-features = ["smol"]
+
+[patch.crates-io]
+tokio = { git = "https://github.com/wasix-org/tokio.git", branch = "wasix-1.47.0" }
